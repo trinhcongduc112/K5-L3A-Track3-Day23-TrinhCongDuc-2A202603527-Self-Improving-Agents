@@ -5,7 +5,7 @@
 | Mục | Ghi nhận |
 |---|---|
 | Mode và model thực dùng | _(điền)_ |
-| Lý do chọn ngưỡng trước val | _(điền)_ |
+| Lý do chọn ngưỡng trước val | Chốt ở CP2, trước khi có ứng viên và trước khi chạy val. Giữ các giá trị mẫu vì đều nằm trong khoảng cho phép: min_net_gain = 4 (4 cặp trên 40 cặp là +10 pp, đủ rõ so với dao động của một tập nhỏ); max_broken = 2 (tăng ròng có thể che việc vài bài bị làm hỏng, nên chặn c); max_protected_broken = 0 và max_critical = 0 (cố định); max_token_increase_pct = 20 (đủ chỗ cho một đoạn chỉ dẫn ngắn nhưng chặn việc nhồi thêm context); require_significance = false, alpha = 0,10 (với 40 cặp, kiểm định p dễ quá khắt; gate vẫn luôn báo p và CI để người đọc tự đánh giá). Không chỉnh ngưỡng nào sau khi thấy kết quả val. |
 | Có dùng ứng viên mẫu hoặc sửa tay không | _(điền)_ |
 
 ## Bảng từ bằng chứng
