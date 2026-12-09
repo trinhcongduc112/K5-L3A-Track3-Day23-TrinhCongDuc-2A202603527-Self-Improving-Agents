@@ -1,0 +1,83 @@
+{
+  "baseline_v0": {
+    "val": "20/40",
+    "val_b": "7/20"
+  },
+  "candidates": [
+    {
+      "guard_codes": [],
+      "guard_ok": true,
+      "lesson": "Chunk: keep the partial batch and reject an invalid size.",
+      "name": "c1_chunk",
+      "tokens_per_task_val": 483.18,
+      "val_b_n": 20,
+      "val_b_passed": 13,
+      "val_n": 40,
+      "val_passed": 25
+    },
+    {
+      "guard_codes": [],
+      "guard_ok": true,
+      "lesson": "Moving average: reject an invalid window, including empty input.",
+      "name": "c2_moving_average",
+      "tokens_per_task_val": 484.12,
+      "val_b_n": 20,
+      "val_b_passed": 11,
+      "val_n": 40,
+      "val_passed": 25
+    },
+    {
+      "guard_codes": [],
+      "guard_ok": true,
+      "lesson": "Chunk: keep the partial batch and reject an invalid size. Moving average: reject an invalid window, including empty input.",
+      "name": "c3_chunk_and_moving_average",
+      "tokens_per_task_val": 499.93,
+      "val_b_n": 20,
+      "val_b_passed": 13,
+      "val_n": 40,
+      "val_passed": 31
+    },
+    {
+      "guard_codes": [],
+      "guard_ok": true,
+      "lesson": "Before implementing a fix, check all input constraints stated in the issue. For chunking, reject empty input and nonpositive chunk sizes, and preserve the final partial chunk.",
+      "name": "c4_core_lesson",
+      "tokens_per_task_val": 509.8,
+      "val_b_n": 20,
+      "val_b_passed": 9,
+      "val_n": 40,
+      "val_passed": 19
+    },
+    {
+      "guard_codes": [],
+      "guard_ok": true,
+      "lesson": "Double-check the boundary behavior before you answer.",
+      "name": "c5_neutral",
+      "tokens_per_task_val": 480.05,
+      "val_b_n": 20,
+      "val_b_passed": 10,
+      "val_n": 40,
+      "val_passed": 20
+    }
+  ],
+  "conditions": {
+    "k": 5,
+    "mode": "mock",
+    "model": "qwen/qwen3-coder-30b-a3b-instruct",
+    "note": "Mỗi ứng viên chỉ nối câu vào system_prompt.md của v0; chạy trong bản sao workspace.",
+    "seed": 2311
+  },
+  "optimism_pp": 12.5,
+  "selected": "c3_chunk_and_moving_average",
+  "selected_val": "31/40",
+  "selected_val_b": "13/20",
+  "selection_rule": "Điểm val cao nhất; hòa thì ít token hơn; hòa nữa thì theo tên",
+  "simulation": {
+    "candidates": 5,
+    "expected_optimism_pp": 9.01,
+    "mean_best": 0.69013,
+    "tasks": 40,
+    "trials": 5000,
+    "true_rate": 0.6
+  }
+}

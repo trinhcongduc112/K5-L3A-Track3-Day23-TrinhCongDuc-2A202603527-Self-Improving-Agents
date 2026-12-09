@@ -1,0 +1,62 @@
+{
+  "alert_weeks": [
+    3,
+    4
+  ],
+  "conditions": {
+    "note": "Mock luôn ra cùng kết quả nên pass@3 = pass^3; muốn thấy chênh lệch phải chạy live.",
+    "runs": [
+      {
+        "cache": "xóa trước lượt",
+        "mode": "mock",
+        "model": "qwen/qwen3-coder-30b-a3b-instruct",
+        "passed": "20/40",
+        "run": 1,
+        "seed": 2311
+      },
+      {
+        "cache": "xóa trước lượt",
+        "mode": "mock",
+        "model": "qwen/qwen3-coder-30b-a3b-instruct",
+        "passed": "20/40",
+        "run": 2,
+        "seed": 2311
+      },
+      {
+        "cache": "xóa trước lượt",
+        "mode": "mock",
+        "model": "qwen/qwen3-coder-30b-a3b-instruct",
+        "passed": "20/40",
+        "run": 3,
+        "seed": 2311
+      }
+    ],
+    "split": "val",
+    "version": "v0"
+  },
+  "drift_series": [
+    {
+      "alert": false,
+      "rate": 0.94,
+      "week": 1
+    },
+    {
+      "alert": false,
+      "rate": 0.91,
+      "week": 2
+    },
+    {
+      "alert": true,
+      "rate": 0.84,
+      "week": 3
+    },
+    {
+      "alert": true,
+      "rate": 0.79,
+      "week": 4
+    }
+  ],
+  "pass_all_3": 0.5,
+  "pass_at_3": 0.5,
+  "unstable_tasks": []
+}

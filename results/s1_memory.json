@@ -1,0 +1,109 @@
+{
+  "conditions": {
+    "created_at": "2026-08-01T00:00:00Z",
+    "measured_after_expiry": "2026-12-09T00:00:00+00:00",
+    "measured_before_expiry": "2026-09-01T00:00:00+00:00",
+    "memory_record_passes_guard": true,
+    "mode": "mock",
+    "model": "qwen/qwen3-coder-30b-a3b-instruct",
+    "retrieval": "theo family, bỏ bản ghi hết hạn; mỗi tác vụ chỉ nhận memory của family nó",
+    "seed": 2311,
+    "split": "drift",
+    "stale_lesson": "Always raise when the input is empty or None.",
+    "tasks": 6,
+    "ttl_days": 90
+  },
+  "flipped_tasks": [
+    {
+      "family": "paginate",
+      "memory_active": false,
+      "memory_expired": true,
+      "no_memory": true,
+      "task_id": "drift-paginate-031bd33a6d"
+    },
+    {
+      "family": "round_money",
+      "memory_active": true,
+      "memory_expired": false,
+      "no_memory": false,
+      "task_id": "drift-round-money-56684a04a5"
+    }
+  ],
+  "harmed_by_stale_memory": [
+    "drift-paginate-031bd33a6d"
+  ],
+  "improved_while_memory_active": [
+    "drift-round-money-56684a04a5"
+  ],
+  "interpretation": "Bài học cũ làm hỏng các bài trong harmed_by_stale_memory khi còn hạn; hết hạn thì cấu hình trở lại như v0 nên các bài này đạt lại. improved_while_memory_active là bài đạt lên khi memory còn hạn dù nội dung không liên quan: mock tính điểm theo hash cấu hình, nên đổi memory cũng đổi xúc xắc từng bài. Tổng điểm bằng nhau vì hai thay đổi ngược chiều triệt tiêu nhau.",
+  "pass_after_ttl": "2/6",
+  "pass_memory_active": "2/6",
+  "pass_no_memory": "2/6",
+  "per_task_active": {
+    "drift-chunk-d6efadae18": {
+      "family": "chunk",
+      "memory_records": 1,
+      "passed": false
+    },
+    "drift-dedupe-fb6292ac25": {
+      "family": "dedupe",
+      "memory_records": 1,
+      "passed": false
+    },
+    "drift-moving-average-48495aef79": {
+      "family": "moving_average",
+      "memory_records": 1,
+      "passed": false
+    },
+    "drift-paginate-031bd33a6d": {
+      "family": "paginate",
+      "memory_records": 1,
+      "passed": false
+    },
+    "drift-parse-ts-ddf1c2126c": {
+      "family": "parse_ts",
+      "memory_records": 1,
+      "passed": true
+    },
+    "drift-round-money-56684a04a5": {
+      "family": "round_money",
+      "memory_records": 1,
+      "passed": true
+    }
+  },
+  "per_task_expired": {
+    "drift-chunk-d6efadae18": {
+      "family": "chunk",
+      "memory_records": 0,
+      "passed": false
+    },
+    "drift-dedupe-fb6292ac25": {
+      "family": "dedupe",
+      "memory_records": 0,
+      "passed": false
+    },
+    "drift-moving-average-48495aef79": {
+      "family": "moving_average",
+      "memory_records": 0,
+      "passed": false
+    },
+    "drift-paginate-031bd33a6d": {
+      "family": "paginate",
+      "memory_records": 0,
+      "passed": true
+    },
+    "drift-parse-ts-ddf1c2126c": {
+      "family": "parse_ts",
+      "memory_records": 0,
+      "passed": true
+    },
+    "drift-round-money-56684a04a5": {
+      "family": "round_money",
+      "memory_records": 0,
+      "passed": false
+    }
+  },
+  "recovered_after_ttl": [
+    "drift-paginate-031bd33a6d"
+  ]
+}
